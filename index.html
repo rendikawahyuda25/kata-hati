@@ -1,11 +1,203 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Toolkit PDKT</title>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toolkit PDKT untuk Profesional · Kata Hati</title>
+<meta name="description" content="E-book, template chat, ide gift, sampai games & kuis. Empat komponen siap pakai supaya PDKT kamu terukur, bukan tebak-tebakan.">
 <style>
-@font-face{font-family:'Gloria Hallelujah';src:url(fonts/gloria-hallelujah-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Lora;src:url(fonts/lora-latin-400-normal.woff2) format('woff2')}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#EDE3D1 url(pattern.png) repeat;background-size:460px;font:17px Lora,Georgia,serif;color:#5A1012;text-align:center}
-h1{font-family:'Gloria Hallelujah',cursive;font-weight:400;color:#9E1B1E;-webkit-text-stroke:1.4px #9E1B1E;font-size:clamp(34px,8vw,54px);margin:0 0 18px}
-a{display:block;margin:10px auto;max-width:280px;padding:14px 20px;border-radius:999px;background:#9E1B1E;color:#EDE3D1;text-decoration:none}
-</style></head><body><main><h1>Toolkit PDKT</h1>
-<a href="games/">Games &amp; Kegiatan</a><a href="kuis/">Cek Kesiapan PDKT</a></main></body></html>
+@font-face{font-family:'Gloria Hallelujah';src:url(fonts/gloria-hallelujah-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:400;src:url(fonts/lora-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:400;font-style:italic;src:url(fonts/lora-latin-400-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:500;src:url(fonts/lora-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:600 700;src:url(fonts/lora-latin-600-normal.woff2) format('woff2');font-display:swap}
+:root{--red:#9E1B1E;--cr:#EDE3D1;--dk:#5A1012;--kt:#DCCDB4;--buy:"https://lynk.id/katahatidarihati/lz8qw28z51km"}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cr) url(img/pattern.png) repeat;background-size:460px;color:var(--dk);font:17px/1.65 Lora,Georgia,serif}
+img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hand{font-family:'Gloria Hallelujah',cursive;font-weight:400;color:var(--red);-webkit-text-stroke:.7px currentColor;letter-spacing:.2px;line-height:1.3}
+h1.hand{-webkit-text-stroke:1.6px currentColor}
+.stripe{height:12px;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--cr) 14px 28px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:var(--cr);text-decoration:none;font-weight:600;font-size:18px;padding:15px 30px;border-radius:999px;box-shadow:0 5px 0 var(--dk);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--dk)}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price s{opacity:.6;font-size:18px}
+.price b{font-family:'Gloria Hallelujah',cursive;font-weight:400;color:var(--red);-webkit-text-stroke:1px currentColor;font-size:36px}
+.tag{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;background:var(--cr)}
+/* top */
+.top{background:var(--red);color:var(--cr);text-align:center;font-size:14px;padding:8px 16px}
+.top a{color:var(--cr)}
+/* hero */
+.hero{padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,54px);margin:16px 0 14px}
+.hero p.lead{font-size:19px;margin:0 0 22px;max-width:30em}
+.hero small{display:block;margin-top:12px;font-style:italic;opacity:.8}
+.hero .art{position:relative}
+.hero .art img.prod{border-radius:18px;border:3px solid var(--red);box-shadow:0 10px 0 var(--kt)}
+.hero .art .cup{position:absolute;width:120px;left:-40px;top:-42px;transform:rotate(-8deg)}
+/* problem */
+.prob{background:var(--cr);border-top:3px solid var(--kt);border-bottom:3px solid var(--kt)}
+.prob .wrap{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;padding-top:46px;padding-bottom:46px}
+.prob img{width:170px}
+.prob p{margin:0 0 14px;font-size:18px}
+.prob p:last-child{margin:0}
+.prob strong{color:var(--red)}
+section{padding:60px 0}
+.sec-h{text-align:center;max-width:680px;margin:0 auto 34px}
+.sec-h h2{font-size:clamp(28px,4vw,40px);margin:10px 0 6px}
+.sec-h p{margin:0;opacity:.85}
+/* isi */
+.isi{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--cr);border:2px solid var(--kt);border-radius:18px;padding:16px;box-shadow:0 5px 0 var(--kt);display:flex;flex-direction:column}
+.card .pic{aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:2px solid var(--kt);background:var(--kt);display:grid;place-items:center}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .pic.icons{background:var(--cr);gap:6px;padding:14px;grid-template-rows:1fr 1fr}
+.card .pic.icons img{width:auto;height:100%;object-fit:contain}
+.card h3{font-size:19px;margin:14px 0 4px}
+.card p{margin:0;font-size:15.5px;line-height:1.55}
+/* aman */
+.aman{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:0 auto}
+.aman div{background:var(--cr);border:2px solid var(--red);border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.aman span{font-size:28px;line-height:1}
+.aman b{display:block;color:var(--red)}
+/* alur */
+.alur-bg{background:var(--red);color:var(--cr)}
+.alur-bg .sec-h h2,.alur-bg .hand{color:var(--cr)}
+.alur-bg .tag{background:transparent;border-color:var(--cr);color:var(--cr)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--cr);color:var(--dk);border-radius:18px;padding:22px;position:relative}
+.step .n{font-family:'Gloria Hallelujah',cursive;color:var(--red);-webkit-text-stroke:1px var(--red);font-size:40px;line-height:1}
+.step .lbl{position:absolute;right:18px;top:22px;font-size:12px;font-weight:600;letter-spacing:.08em;background:var(--kt);padding:3px 10px;border-radius:999px}
+.step h3{margin:10px 0 6px;font-size:20px;color:var(--red)}
+.step p{margin:0;font-size:15.5px}
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{background:var(--cr);border:2px solid var(--kt);border-radius:14px;margin-bottom:12px;padding:0 20px}
+summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:'Gloria Hallelujah',cursive;color:var(--red);font-size:24px;line-height:1}
+details[open] summary::after{content:'–'}
+details p{margin:0 0 16px}
+/* cta */
+.cta{padding:30px 0 70px}
+.frame{max-width:640px;margin:0 auto;border:34px solid var(--red);border-image:url(img/bingkai.png) 70 round}
+.frame .in{background:var(--cr);text-align:center;padding:26px 20px 30px}
+.frame img{width:150px;margin:0 auto 4px}
+.frame h2{font-size:clamp(26px,4vw,36px);margin:0 0 6px}
+.frame .price{justify-content:center;margin:8px 0 18px}
+footer{text-align:center;font-size:14px;padding:22px 16px 30px;opacity:.85}
+@media(max-width:860px){
+ .hero .wrap{grid-template-columns:1fr}
+ .hero .art{max-width:440px;margin:0 auto;order:-1}
+ .hero .art .cup{width:90px;left:-14px;top:-30px}
+ .isi{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr}
+ .prob .wrap{grid-template-columns:1fr;text-align:center}
+ .prob img{margin:0 auto;width:130px}
+}
+@media(max-width:520px){
+ body{font-size:16px}
+ .aman{grid-template-columns:1fr}
+ .isi{gap:12px}
+ .card{padding:10px}
+ .card h3{font-size:16px}
+ .card p{font-size:14px}
+ .btn{font-size:17px;padding:14px 24px}
+}
+</style>
+</head>
+<body>
+<div class="top">Toolkit PDKT · <a href="#beli">Rp59.000 aja, dari Rp89.000</a></div>
+<div class="stripe"></div>
+
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">Toolkit PDKT untuk Profesional</span>
+   <h1 class="hand">PDKT bukan soal keberuntungan. Ini toolkit eksekusi untuk profesional.</h1>
+   <p class="lead">E-book, template chat, ide gift, sampai games &amp; kuis. Empat komponen siap pakai supaya pendekatanmu terukur, bukan tebak-tebakan.</p>
+   <div class="price"><s>Rp89.000</s><b>Rp59.000</b></div>
+   <p style="margin:14px 0 0"><a class="btn" href="https://lynk.id/katahatidarihati/lz8qw28z51km">Ambil Toolkitnya Sekarang →</a></p>
+   <small>Akses instan setelah checkout</small>
+  </div>
+  <div class="art">
+   <img class="cup" src="img/cupid-manah.png" alt="">
+   <img class="prod" src="img/produk.jpg" alt="Isi Toolkit PDKT: tiga e-book dan bonus games & kuis">
+  </div>
+ </div>
+</header>
+
+<div class="prob">
+ <div class="wrap">
+  <img src="img/cupid-tidur.png" alt="">
+  <div>
+   <p>Sibuk kerja seharian bikin energi kamu habis sebelum sempat PDKT. Kamu sudah punya niat, tapi takut salah langkah. Akhirnya chat cuma dibaca, rencana ketemu tertunda, dan waktu terus jalan.</p>
+   <p><strong>PDKT asal-asalan bukan cuma bikin ragu.</strong> Dia membuang waktu, tenaga, dan peluang yang sebenarnya bisa kamu rapikan dengan pendekatan yang jelas. Makin lama menunda, makin banyak kesempatan lewat.</p>
+  </div>
+ </div>
+</div>
+
+<section>
+ <div class="wrap">
+  <div class="sec-h"><span class="tag">Isi toolkit</span><h2 class="hand">Buat profesional yang sibuk</h2><p>Semua dalam satu file PDF, plus link web buat games &amp; kuis.</p></div>
+  <div class="isi">
+   <div class="card"><div class="pic"><img src="img/cover-ebook.jpg" alt="Cover e-book PDKT Tanpa Nebak-nebak"></div><h3>📘 E-book panduan PDKT</h3><p>Alur pendekatan yang rapi, dari cari sinyal sampai ajak ketemu.</p></div>
+   <div class="card"><div class="pic"><img src="img/cover-chat.jpg" alt="Cover Bingung Mau Chat Apa?"></div><h3>💬 Template chat</h3><p>Siap pakai, tinggal sesuaikan konteks. Gak perlu bingung buka percakapan.</p></div>
+   <div class="card"><div class="pic"><img src="img/cover-gift.jpg" alt="Cover Kado yang Nempel"></div><h3>🎁 Ide gift personal</h3><p>Referensi hadiah yang relevan tanpa terkesan asal mahal.</p></div>
+   <div class="card"><div class="pic icons"><img src="img/cupid-surat.png" alt=""><img src="img/cupid-mawar.png" alt=""></div><h3>🎮 Games &amp; kuis</h3><p>Interaktif, bantu cairkan suasana dan kenal lebih dalam.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-h"><h2 class="hand">Aman dipakai</h2></div>
+  <div class="aman">
+   <div><span>♾️</span><p style="margin:0"><b>Akses seumur hidup</b>ke seluruh materi toolkit.</p></div>
+   <div><span>🔄</span><p style="margin:0"><b>Update gratis</b>saat ada penyempurnaan template dan panduan.</p></div>
+  </div>
+ </div>
+</section>
+
+<div class="stripe"></div>
+<section class="alur-bg">
+ <div class="wrap">
+  <div class="sec-h"><span class="tag">Alur 3 langkah</span><h2 class="hand">Dari kenalan sampai kencan</h2><p>Urutan yang dipakai di toolkit PDKT, jadi kamu tahu harus mulai dari mana.</p></div>
+  <div class="steps">
+   <div class="step"><span class="lbl">PROFIL</span><div class="n">01</div><h3>Kenali target</h3><p>Tentukan tipe orang yang kamu tuju: lingkungan, minat, dan gaya bicaranya. Satu arah, bukan semua orang.</p></div>
+   <div class="step"><span class="lbl">TEMPLATE</span><div class="n">02</div><h3>Bangun percakapan</h3><p>Pakai template chat siap pakai untuk buka topik, jaga ritme balasan, dan hindari obrolan yang mati di tengah.</p></div>
+   <div class="step"><span class="lbl">AKSI</span><div class="n">03</div><h3>Eksekusi kencan atau gift</h3><p>Pilih ide kencan atau gift yang cocok dengan hasil dua langkah awal, lalu jalankan. Gak perlu menebak lagi.</p></div>
+  </div>
+ </div>
+</section>
+<div class="stripe"></div>
+
+<section>
+ <div class="wrap">
+  <div class="sec-h"><h2 class="hand">Yang sering ditanya</h2></div>
+  <div class="faq">
+   <details><summary>Saya profesional yang jadwalnya padat. Apakah toolkit ini cocok?</summary><p>Cocok. Materinya dibuat ringkas dan bisa dipakai bertahap. Kamu bisa mulai dari template chat sesuai waktu yang ada.</p></details>
+   <details><summary>Template chat bisa dipersonalisasi?</summary><p>Bisa. Template jadi titik awal, lalu kamu sesuaikan dengan gaya bicara, konteks, dan hubungan kamu.</p></details>
+   <details><summary>Berapa lama akses ke toolkit?</summary><p>Akses seumur hidup. Sekali beli, kamu bisa buka lagi kapan pun dibutuhkan, termasuk saat ada update.</p></details>
+  </div>
+ </div>
+</section>
+
+<div class="cta" id="beli">
+ <div class="wrap">
+  <div class="frame"><div class="in">
+   <img src="img/pasangan-peluk.png" alt="">
+   <h2 class="hand">Ambil Toolkit PDKT sekarang</h2>
+   <div class="price"><s>Rp89.000</s><b>Rp59.000</b></div>
+   <a class="btn" href="https://lynk.id/katahatidarihati/lz8qw28z51km">Beli lewat Lynk →</a>
+   <small style="display:block;margin-top:12px;font-style:italic;opacity:.8">Akses instan setelah checkout</small>
+  </div></div>
+ </div>
+</div>
+
+<footer>Kata Hati · Toolkit PDKT · <a href="games/" style="color:var(--red)">Games</a> · <a href="kuis/" style="color:var(--red)">Kuis</a></footer>
+</body>
+</html>
