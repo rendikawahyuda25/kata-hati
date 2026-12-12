@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cek Kesiapan PDKT</title>
+<meta name="claude:search" content="Kuis 18 pertanyaan buat ngecek kesiapan diri dan sinyal dari gebetan sebelum confess. Jawab satu per satu dengan empat pilihan, lalu muncul kartu hasil berisi persentase kesiapan, tipe kamu, dan saran yang perlu dilakukan. Tampil krem dan oranye seperti kuis kepribadian.">
+<style>
+@font-face{font-family:'Gloria Hallelujah';src:url(fonts/gloria-hallelujah-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:400;src:url(fonts/lora-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:400;font-style:italic;src:url(fonts/lora-latin-400-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:500;src:url(fonts/lora-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:600 700;src:url(fonts/lora-latin-600-normal.woff2) format('woff2');font-display:swap}
+</style>
+<style>
+:root{color-scheme:light;--bg:#EDE3D1;--card:#F5EEE2;--ink:#5A1012;--mute:#7d4a44;--or:#9E1B1E;--orl:#DCCDB4;--bl:#5A1012;--line:#DCCDB4}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url(img/pattern.png) repeat;background-size:460px;color:var(--ink);font:16px/1.55 Lora,Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,.lab{font-family:Lora,Georgia,serif}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+h1,h2,h3,.hand{font-family:'Gloria Hallelujah',cursive;font-weight:400;-webkit-text-stroke:.6px currentColor;letter-spacing:.2px}
+h1{-webkit-text-stroke:1.6px currentColor}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--or);color:#EDE3D1;padding:30px 0 74px;position:relative}
+.top .cup{position:absolute;right:max(18px,calc(50% - 350px));bottom:46px;width:110px}
+.top .wrap{position:relative}
+@media(max-width:560px){.top .cup{width:76px;bottom:52px}}
+.top h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05}
+.top p{margin:8px 0 0;opacity:.95;max-width:55ch}
+.stage{margin-top:-50px;padding-bottom:40px}
+.box{position:relative;background:var(--card);border:2px solid var(--orl);border-radius:22px;padding:24px;box-shadow:0 8px 0 var(--orl)}
+.lab{font-size:13px;font-weight:600;color:var(--or)}
+.prog{height:10px;background:var(--orl);border-radius:99px;overflow:hidden;margin:10px 0 18px}
+.prog i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.q{font-size:clamp(20px,4vw,24px);line-height:1.4;margin:0 0 20px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:14px 16px;font-size:16px;font-weight:500;min-height:52px;display:flex;justify-content:space-between;align-items:center}
+.opt:hover{border-color:var(--or)}
+.opt[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#EDE3D1}
+.opt span{font-size:13px;opacity:.7}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.ghost{background:none;border:0;color:var(--mute);font-size:15px;min-height:44px;padding:0 4px}
+.btn{background:#9E1B1E;color:#EDE3D1;font-family:Lora,serif;border:0;border-radius:999px;padding:12px 24px;font-size:16px;font-weight:600;min-height:48px}
+.intro p{margin:0 0 14px}
+.intro ul{margin:0 0 20px;padding-left:20px;color:var(--mute)}
+</style>
+<header class="top"><img class="cup" src="img/cupid-surat.png" alt="" style="filter:brightness(0) invert(.93) sepia(.25)"><div class="wrap">
+ <h1>Cek kesiapan PDKT</h1>
+ <p>18 pertanyaan, kurang dari 3 menit. Jawab jujur, nggak ada yang liat kok.</p>
+</div></header>
+
+<main class="wrap stage"><div class="box" id="app">
+ <div class="intro">
+  <p class="lab">Sebelum mulai</p>
+  <p>Kuis ini ngecek dua hal: seberapa siap <b>kamu</b>, dan seberapa jelas <b>sinyal dari dia</b>. Di akhir kamu dapet persentase kesiapan, tipe kamu, dan apa yang harus kamu lakuin.</p>
+  <ul><li>Bagian 1: kesiapan diri, 10 pertanyaan</li><li>Bagian 2: sinyal dari dia, 8 pertanyaan</li></ul>
+  <button class="btn" id="start">Mulai</button>
+ </div>
+</div></main>
+
+<style>
+.frame{border:34px solid #9E1B1E;border-image:url(img/bingkai.png) 70 round;margin:-10px}
+.res{text-align:center;background:#EDE3D1;padding:6px 6px 4px;position:relative}
+.res .cupr{width:120px;margin:0 auto -4px;display:block}
+.ring{width:170px;height:170px;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--or) calc(var(--p)*1%),var(--orl) 0)}
+.ring b{width:132px;height:132px;border-radius:50%;background:#EDE3D1;display:grid;place-items:center;font:400 40px 'Gloria Hallelujah',cursive;-webkit-text-stroke:1px currentColor;color:#9E1B1E}
+.res h2{color:#9E1B1E;margin:4px 0 6px;font-size:clamp(28px,5vw,36px);line-height:1.1}
+.quote{font-style:italic;color:var(--mute);margin:0 auto 18px;max-width:46ch}
+.do{background:var(--orl);border-radius:16px;padding:16px;text-align:left;margin-bottom:18px}
+.do b{color:#9E1B1E}
+.do p{margin:6px 0 0}
+.sub{display:grid;gap:10px;text-align:left;margin-bottom:20px}
+.row{font:600 14px Lora,Georgia,serif}
+.row div{height:10px;background:var(--line);border-radius:99px;margin-top:5px;overflow:hidden}
+.row i{display:block;height:100%;border-radius:99px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tiny{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+
+<script>
+{
+const Q1=['Kamu tetap bisa happy walaupun lagi single.','Kamu pengen pacaran karena suka sama orangnya, bukan karena kesepian.','Kamu udah nggak kepikiran mantan.','Pacaran bukan pelarian dari masalah lain.','Kamu tahu hubungan kayak gimana yang kamu cari.','Kamu berani bilang apa yang kamu mau dan nggak mau.','Kamu punya waktu buat dia, bukan cuma waktu sisa.','Kamu siap kompromi kalau beda pendapat.','Kamu nggak lagi deket serius sama orang lain.','Kamu siap sama jawaban apa pun, termasuk "nggak".'];
+const Q2=['Dia sering chat duluan, atau nyari alasan buat ngobrol.','Dia ngajak ketemu, walaupun dibungkus bercanda.','Dia inget hal kecil yang pernah kamu ceritain.','Rencana rame-rame sering berakhir cuma berdua.','Dia ngenalin kamu ke temen-temennya.','Dia keliatan nggak lagi deket sama orang lain.','Pas kamu kasih kode, dia bales.','Kamu tahu dia lagi nyari yang serius.'];
+const QS=[...Q1.map(t=>({t,p:1})),...Q2.map(t=>({t,p:2}))];
+const OPT=['Belum','Dikit','Lumayan','Iya banget'];
+const T={
+ tt:{i:'cupid-manah',n:'Si Siap Tempur',q:'Kamu udah siap, dan dia kayaknya juga nungguin. Yang kurang tinggal satu: kamu ngomong.',d:'Confess dalam 1–2 minggu ini. Jangan nunggu momen sempurna, karena momen itu nggak bakal dateng.'},
+ tr:{i:'cupid-mawar',n:'Si Pejuang Solo',q:'Kamu udah siap banget. Masalahnya, sinyal dari dia belum keliatan jelas.',d:'Jangan confess dulu. Ajak dia berdua ke acara yang biasanya rame-rame, terus samain energinya. Kalau 2–3 minggu tetap datar, mungkin dia bukan orangnya.'},
+ rt:{i:'cupid-surat',n:'Si Ditunggu tapi Ragu',q:'Dia keliatan nunggu kamu, tapi kamu sendiri belum beres.',d:'Cek lagi hal di Bagian 1 yang skornya masih rendah, dan beresin itu dulu. Tapi jangan gantungin dia kelamaan. Kalau butuh waktu, bilang jujur.'},
+ rr:{i:'cupid-tidur',n:'Si Masih Pemanasan',q:'Santai, belum waktunya. Dan itu nggak apa-apa.',d:'Fokus ke diri sendiri dulu. Nikmatin kenalannya tanpa target, dan jangan maksa.'}
+};
+const app=document.getElementById('app');
+let i=0,ans=[];
+
+function q(){
+ const x=QS[i],part=x.p==1?'Bagian 1 · Kesiapan diri':'Bagian 2 · Sinyal dari dia';
+ app.innerHTML=`<p class="lab">${part} · ${i+1} dari ${QS.length}</p><div class="prog"><i style="width:${i/QS.length*100}%"></i></div><p class="q">${x.t}</p><div class="opts">${OPT.map((o,k)=>`<button class="opt" data-k="${k}" aria-pressed="${ans[i]===k}">${o}<span>${k}</span></button>`).join('')}</div><div class="nav"><button class="ghost" id="back">${i?'← Sebelumnya':''}</button></div>`;
+}
+function res(){
+ const s1=ans.slice(0,10).reduce((a,b)=>a+b,0),s2=ans.slice(10).reduce((a,b)=>a+b,0);
+ const p1=s1/30,p2=s2/24,pct=Math.round((s1+s2)/54*100);
+ const t=T[(p1>=.65?'t':'r')+(p2>=.65?'t':'r')];
+ app.innerHTML=`<div class="frame"><div class="res"><img class="cupr" src="img/${t.i}.png" alt=""><p class="lab">Hasil kamu</p><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><p class="lab" style="color:var(--mute)">Kesiapan kamu</p><h2>${t.n}</h2><p class="quote">"${t.q}"</p><div class="do"><b>Yang harus kamu lakuin</b><p>${t.d}</p></div><div class="sub"><div class="row">Kesiapan diri: ${Math.round(p1*100)}%<div><i style="width:${p1*100}%;background:var(--or)"></i></div></div><div class="row">Sinyal dari dia: ${Math.round(p2*100)}%<div><i style="width:${p2*100}%;background:var(--bl)"></i></div></div></div><p class="tiny" style="margin:0">Toolkit PDKT</p></div></div><div class="acts" style="margin-top:22px"><button class="btn" id="again">Ulangi kuis</button><button class="ghost" id="edit">Ubah jawaban</button></div><p class="tiny">Screenshot kartu bergaris di atas kalau mau dibagiin.</p>`;
+}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id=='start'){i=0;ans=[];q()}
+ else if(b.dataset.k){ans[i]=+b.dataset.k;b.setAttribute('aria-pressed','true');setTimeout(()=>{i++;i<QS.length?q():res()},180)}
+ else if(b.id=='back'&&i>0){i--;q()}
+ else if(b.id=='again'){i=0;ans=[];q()}
+ else if(b.id=='edit'){i=QS.length-1;q()}
+});
+}
+</script>
+</body>
+</html>
