@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games & Kegiatan PDKT</title>
+<meta name="claude:search" content="Kumpulan 52 game dan kegiatan buat PDKT: game online, game tanpa alat, kegiatan di rumah, dan tempat date di Jakarta. Bisa difilter per kategori, dicari, dan diacak lewat tombol. Tampil sebagai kartu krem dan oranye dengan link web dan Google Maps.">
+<style>
+@font-face{font-family:'Gloria Hallelujah';src:url(fonts/gloria-hallelujah-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:400;src:url(fonts/lora-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:400;font-style:italic;src:url(fonts/lora-latin-400-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:500;src:url(fonts/lora-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lora;font-weight:600 700;src:url(fonts/lora-latin-600-normal.woff2) format('woff2');font-display:swap}
+</style>
+<style>
+:root{color-scheme:light;--bg:#EDE3D1;--card:#F5EEE2;--ink:#5A1012;--mute:#7d4a44;--or:#9E1B1E;--orl:#DCCDB4;--bl:#5A1012;--line:#DCCDB4}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url(img/pattern.png) repeat;background-size:460px;color:var(--ink);font:16px/1.55 Lora,Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,.chip,.tag{font-family:Lora,Georgia,serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+h1,h2,h3,.hand{font-family:'Gloria Hallelujah',cursive;font-weight:400;-webkit-text-stroke:.6px currentColor;letter-spacing:.2px}
+h1{-webkit-text-stroke:1.6px currentColor}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--or);color:#EDE3D1;padding:34px 0 34px;border-bottom:10px solid transparent;border-image:repeating-linear-gradient(90deg,#9E1B1E 0 14px,#EDE3D1 14px 28px) 10}
+.top h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.05;}
+.top p{margin:10px 0 0;max-width:60ch;font-size:17px;opacity:.95}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pick{position:relative;background:#EDE3D1;color:#5A1012;border-radius:20px;padding:22px;min-height:210px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 0 #5A1012}
+.pick .cup{position:absolute;right:14px;top:-34px;width:120px;transform:rotate(6deg);pointer-events:none}
+@media(max-width:500px){.pick .cup{width:86px;top:-26px}}
+.pick .tag{align-self:flex-start}
+.pick h2{margin:0;font-size:26px;line-height:1.15}
+.pick p{margin:0;color:#7d4a44}
+.pick h2{padding-right:96px}
+.pick .acts{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.roll{background:#9E1B1E;color:#EDE3D1;font-family:Lora,serif;border:0;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:600;min-height:44px}
+.roll:hover{background:#5A1012}
+</style>
+<header class="top">
+ <div class="wrap hero">
+  <div>
+   <h1>Games & kegiatan PDKT</h1>
+   <p>52 ide biar obrolan nggak mentok di "lagi apa?". Bingung mau ngapain? Pencet tombol acak.</p>
+  </div>
+  <div class="pick" id="pick" aria-live="polite">
+   <img class="cup" src="img/cupid-manah.png" alt="">
+   <span class="tag" id="pTag"></span>
+   <h2 id="pName">Siap diacak</h2>
+   <p id="pDesc">Satu ide random dari 52 game dan kegiatan, sesuai filter yang lagi kamu pilih.</p>
+   <div class="acts"><button class="roll" id="roll">Acak ide</button><span id="pLinks"></span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(237,227,209,.94);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--or);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;min-height:44px}
+.chip[aria-pressed=true]{background:var(--or);color:#EDE3D1}
+.q{flex:1 1 200px;font:16px Lora,serif;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.count{font:13px Lora,Georgia,serif;color:var(--mute);width:100%}
+</style>
+<nav class="bar" aria-label="Filter">
+ <div class="wrap">
+  <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  <input class="q" id="q" type="search" placeholder="Cari, misal: puzzle, Kemang, gratis" aria-label="Cari ide">
+  <div class="count" id="count"></div>
+ </div>
+</nav>
+
+<style>
+main{padding:22px 0 40px}
+.sec{margin:30px 0 10px;font-size:26px;display:flex;align-items:center;gap:12px}
+.sec img{height:56px;width:auto}
+.sec small{font:14px Lora,serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--orl);border-radius:16px;box-shadow:0 4px 0 var(--orl);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:18px;line-height:1.35;color:var(--or)}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--orl);color:#5A1012}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.lk{font:600 13px Lora,Georgia,serif;text-decoration:none;border-radius:999px;padding:8px 14px;min-height:36px;display:inline-flex;align-items:center;background:var(--bl);color:#EDE3D1}
+.lk.map{background:var(--or)}
+.done{display:flex;gap:8px;align-items:center;font:13px Lora,Georgia,serif;color:var(--mute)}
+.done input{width:20px;height:20px;accent-color:var(--or)}
+.card.ok{opacity:.6}
+.empty{padding:30px 0;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:20px 0 34px;font-size:14px;color:var(--mute)}
+</style>
+<main class="wrap" id="list"></main>
+<footer><div class="wrap">Harga dan promo sesuai yang disebut di video TikTok, jadi bisa aja udah berubah. Link app mengarah ke App Store; pengguna Android cari nama yang sama di Play Store. Bagian dari Toolkit PDKT.</div></footer>
+
+<script>
+{
+const M=(n,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n)+'&query_place_id='+id;
+const IC={on:'cupid-surat',ta:'icon-love',ru:'cupid-tidur',lu:'cupid-mawar'};
+const C={on:'Online',ta:'Tanpa alat',ru:'Di rumah',lu:'Di luar'};
+const S={on:'Bisa dari jauh',ta:'Lewat chat, telepon, atau pas ketemu',ru:'Santai, nggak perlu keluar',lu:'Jakarta dan sekitarnya'};
+const D=[
+['on','Gartic.io','Tebak gambar online. Satu orang gambar, yang lain nebak.','https://gartic.io'],
+['on','Puzzle bareng','Ngerjain jigsaw yang sama dari laptop masing-masing sambil video call.','https://jigsawpuzzles.io'],
+['on','AirConsole','Laptop jadi konsol, HP jadi stiknya. Banyak game ringan buat berdua.','https://www.airconsole.com'],
+['on','CrazyGames','Game browser buat dimainin bareng: 8 Ball Pool, catur, Uno.','https://www.crazygames.com/t/multiplayer'],
+['on','Keliling Google Street View','Sambil video call, gantian tunjukin tempat favorit di kotamu. Pas ketemu jadi punya ide mau ke mana.','https://www.google.com/maps'],
+['on','Nonton bareng pakai Moonbounce','Ekstensi Chrome buat nonton YouTube atau Netflix bareng sambil chat.','https://chromewebstore.google.com/detail/moonbounce/mbheeaapbjpckahhciogfdodofjjldem'],
+['on','Candle','App pasangan dengan mini game kayak Draw Duel dan tanya-jawab cepat.','https://www.trycandle.app'],
+['on','WePlay','App game party: Ludo, Who is Spy, Draw & Guess, sampai game masak kerja sama.','https://apps.apple.com/app/id1589399089'],
+['on','KartRider Rush+','Balapan gokart di HP, bisa mabar.','https://apps.apple.com/app/id1466736988'],
+['on','Stumble Guys','Lomba lewatin rintangan, bisa main bareng dari HP atau PC.','https://apps.apple.com/app/id1541153375'],
+['on',"Granny's House",'Kabur dari rumah nenek tanpa ketahuan. Seru buat yang suka deg-degan.','https://apps.apple.com/app/id1498163839'],
+['on','Ular tangga online','Main ular tangga di room privat Cardfinity sambil video call.','https://apps.apple.com/app/id6449486297'],
+['on','Truth or dare','Kartu truth or dare, Would You Rather, dan Never Have I Ever di Cardfinity.','https://apps.apple.com/app/id6449486297'],
+['on','Photobooth online','Foto pakai MySketchBooth dari tempat masing-masing, terus saling kirim hasilnya.','https://mysketchbooth.com'],
+['ta','Snaps','Satu orang tahu jawabannya. Clue-nya huruf depan tiap kalimat, huruf vokal pakai jentikan jari.'],
+['ta','Tebak angka','Satu orang mikirin angka, yang lain nebak lewat "di atas 50?" atau "ganjil?".'],
+['ta','ABC Stop','Bikin kategori, acak hurufnya, isi secepatnya. Yang selesai duluan teriak "stop".'],
+['ta','Sebut kata bareng','Hitung 1-2-3, sebut kata barengan, ulang terus sampai kata kalian sama.'],
+['ta','Tebak kata minta huruf','Tebak kata rahasia, boleh minta satu huruf tiap salah.'],
+['ta','Tebak 100 negara','Tebak negara yang paling banyak dikunjungi turis. Siapa yang paling banyak bener?'],
+['ta','Tebak isi pikiran','Tebak dia lagi mikirin apa. Makin sering bener, makin kerasa nyambung.'],
+['ta','Kartu deep talk','Ambil kartu, jawab gantian. Contohnya Kartu Obrolan Kita.'],
+['ru','Lomba masak','Masak dari bahan seadanya di rumah, terus saling nilai.'],
+['ru','Liat foto lama','Buka foto lama masing-masing dan ceritain momen di baliknya.'],
+['ru','Karaoke di rumah','Nyanyi gantian, saling nilai kayak juri The Voice.'],
+['ru','Cover lagu bareng','Rekam cover satu lagu berdua. Fals malah seru.'],
+['ru','Tutorial gambar bareng','Ikutin satu tutorial gambar di YouTube, bandingin hasilnya.'],
+['ru','Pictionary kenangan','60 detik gambar satu momen kalian, yang lain nebak.'],
+['ru','Game kertas-pensil','Main game jadul pakai kertas, kayak tic-tac-toe atau titik-titik.'],
+['ru','Balapan cari angka','Gambar grid 10x15 isi angka acak. Satu nyebut angka, yang lain nyari secepatnya.'],
+['ru','Sushi Battleship','Main battleship pakai sushi. Ada "ranjau" wasabi yang wajib dimakan kalau kena.'],
+['ru','Rakit mosaic bricks','Rakit satu gambar dari bricks bareng, hasilnya bisa dipajang.'],
+['ru','Puzzle fisik','Beli satu jigsaw puzzle dan selesaiin bareng, bisa berjam-jam.'],
+['lu','Photo scavenger hunt','Bikin daftar hal lucu yang harus difoto, terus bandingin hasilnya.'],
+['lu','People watching','Duduk di taman, ngarang cerita hidup orang yang lewat (jangan ketahuan).'],
+['lu','Board game date','Atas Meja, Alam Sutera. Sekitar Rp18.000 per jam, ada staf yang ngajarin.',0,M('Atas Meja Board Game Cafe','ChIJO6hZuBv7aS4RHKil-EkR0Vw')],
+['lu','Bowling, arcade, gokart','Playtopia, Lippo Mall Puri. Bowling sekitar Rp50.000.',0,M('Playtopia Lippo Mall Puri','ChIJfz_EP933aS4RNdkJiP4a3UY')],
+['lu','Trampoline','Bounce Street Asia, Artha Gading. Pernah ada promo Rp199.000 buat 2 tiket.',0,M('Bounce Street Asia Trampoline Park','ChIJxQr4O0T1aS4R_xIiPNPm82o')],
+['lu','Jadi detektif 2 jam','Experience room di XSpace PIK. Pakai logika, serem tapi seru.',0,M('XSpace PIK','ChIJPautHWAdai4R_wUuyvdG5pE')],
+['lu','Escape room gratis (Central Park)','Pop-up di Central Park Mall. Cek dulu masih ada atau nggak.',0,M('Central Park Mall','ChIJHTgvgPX2aS4ReiDDN1DWFug')],
+['lu','Escape room gratis (Pacific Place)','Pop-up di Pacific Place. Cek dulu masih ada atau nggak.',0,M('Pacific Place Mall','ChIJK-5KEFHxaS4RzANfS7MIpsQ')],
+['lu',"Game arena Led's Play","Mal Taman Anggrek. Ruangan game penuh lampu dan tombol, bikin keringetan.",0,M("LED'S PLAY Mal Taman Anggrek",'ChIJ6UjfB_n3aS4R5ijgBffywL4')],
+['lu','Warnet date','Mabar di warnet kayak zaman sekolah.'],
+['lu','Pottery','Kina Art Studio, Senayan Park. Hasilnya bisa dibawa pulang.',0,M('Kina Art Studio Senayan Park','ChIJVTh4z-L3aS4RUTQR10wLAoE')],
+['lu','Bikin parfum sendiri','Ikut workshop racik parfum, bikinin satu buat dia.'],
+['lu','Bikin cincin sendiri','Workshop silversmithing, bikin cincin kembaran.'],
+['lu','Membatik bareng','Belajar membatik berdua, hasil kainnya dibawa pulang.'],
+['lu','Piknik + panahan + mini zoo','Bandar Kopi, Lebak Bulus. Paket piknik udah disiapin.',0,M('Bandarkopi','ChIJ48lzitHvaS4RUL5L63Ufwi8')],
+['lu','Sepedaan di Ragunan','Sewa sepeda dan keliling kebun binatang.',0,M('Ragunan Zoo','ChIJfXt_sf3taS4Rmga1Wj8q3fk')],
+['lu','Scientia Square Park','Taman luas dengan hewan, cocok buat jalan santai.',0,M('Scientia Square Park','ChIJI5JkHmX8aS4R2VwoZ-_yljs')],
+['lu','Jakarta Bird Land','Taman burung di Ancol, ada pertunjukan dan kasih makan burung.',0,M('Jakarta Bird Land','ChIJCxsyoYIfai4R2v_NEPZlhlY')],
+['lu','Nonton bioskop murah','Movie date hemat, sekitar Rp35.000.']
+].map((r,i)=>({id:i+1,c:r[0],n:r[1],d:r[2],w:r[3]||'',m:r[4]||''}));
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='all',done={};
+try{done=JSON.parse(localStorage.getItem('pdkt-done')||'{}')}catch(e){}
+try{cat=localStorage.getItem('pdkt-cat')||'all'}catch(e){}
+
+const links=x=>(x.w?`<a class="lk" href="${esc(x.w)}" target="_blank" rel="noopener">Buka</a>`:'')+(x.m?`<a class="lk map" href="${esc(x.m)}" target="_blank" rel="noopener">Maps</a>`:'');
+
+function chips(){
+ $('#chips').innerHTML=[['all','Semua'],...Object.entries(C)].map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${k==cat}">${v}</button>`).join('');
+}
+function shown(){
+ const q=$('#q').value.trim().toLowerCase();
+ return D.filter(x=>(cat=='all'||x.c==cat)&&(!q||(x.n+' '+x.d).toLowerCase().includes(q)));
+}
+function render(){
+ const L=shown();
+ $('#count').textContent=L.length+' ide ditampilkan · '+Object.values(done).filter(Boolean).length+' udah dicoba';
+ const groups=Object.keys(C).map(k=>[k,L.filter(x=>x.c==k)]).filter(g=>g[1].length);
+ $('#list').innerHTML=groups.length?groups.map(([k,arr])=>`<h2 class="sec"><img src="img/${IC[k]}.png" alt="">${C[k]} <small>${S[k]}</small></h2><div class="grid">${arr.map(x=>`<article class="card${done[x.id]?' ok':''}"><h3>${x.id}. ${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="links">${links(x)}</div><label class="done"><input type="checkbox" data-id="${x.id}"${done[x.id]?' checked':''}> Udah dicoba</label></article>`).join('')}</div>`).join(''):'<p class="empty">Nggak ada yang cocok. Coba kata lain.</p>';
+}
+function roll(){
+ const L=shown().filter(x=>!done[x.id]);
+ const pool=L.length?L:shown();
+ if(!pool.length)return;
+ const x=pool[Math.floor(Math.random()*pool.length)];
+ $('#pTag').textContent=C[x.c];$('#pTag').className='tag';
+ $('#pName').textContent=x.n;$('#pDesc').textContent=x.d;
+ $('#pLinks').innerHTML=links(x);
+}
+
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('pdkt-cat',cat)}catch(e){}chips();render()});
+$('#q').addEventListener('input',render);
+$('#roll').addEventListener('click',roll);
+$('#list').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;try{localStorage.setItem('pdkt-done',JSON.stringify(done))}catch(e){}render()});
+$('#pTag').style.display='none';
+$('#roll').addEventListener('click',()=>{$('#pTag').style.display=''},{once:true});
+chips();render();
+}
+</script>
+</body>
+</html>
