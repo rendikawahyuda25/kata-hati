@@ -58,11 +58,17 @@ section{padding:60px 0}
 .card .pic.icons img{width:auto;height:100%;object-fit:contain}
 .card h3{font-size:19px;margin:14px 0 4px}
 .card p{margin:0;font-size:15.5px;line-height:1.55}
-.bonus{margin-top:22px;display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;background:var(--cr);border:2px dashed var(--red);border-radius:18px;padding:20px 24px}
-.bonus img{border-radius:10px;border:2px solid var(--kt);transform:rotate(-3deg)}
-.bonus h3{font-size:clamp(22px,3vw,30px);margin:8px 0 4px}
-.bonus p{margin:0}
-@media(max-width:520px){.bonus{grid-template-columns:1fr;text-align:center}.bonus img{width:170px;margin:0 auto}}
+.ck{margin-top:22px;background:var(--cr);border:2px dashed var(--red);border-radius:18px;padding:24px}
+.ck-h{text-align:center;margin-bottom:16px}.ck-h h3{font-size:clamp(22px,3vw,30px);margin:8px 0 4px}.ck-h p{margin:0}
+.ck-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ck-b{border:2px solid var(--kt);border-radius:14px;overflow:hidden;background:#F5EEE2}
+.ck-b h4{margin:0;background:var(--red);color:var(--cr);padding:8px 14px;font-size:17px}
+.ck-b label{display:flex;gap:10px;align-items:flex-start;padding:8px 14px;cursor:pointer;font-size:15.5px;line-height:1.5}
+.ck-b input{appearance:none;flex:none;width:20px;height:20px;margin-top:2px;border:2px solid var(--red);border-radius:4px;background:var(--cr);cursor:pointer;display:grid;place-items:center}
+.ck-b input:checked{background:var(--red)}.ck-b input:checked::after{content:'✓';color:var(--cr);font-size:14px;font-weight:700;line-height:1}
+.ck-b input:checked+span{opacity:.6;text-decoration:line-through}
+.ck-n{text-align:center;margin:16px 0 0}.ck-n b{color:var(--red);font-size:20px}
+@media(max-width:700px){.ck-g{grid-template-columns:1fr}.ck{padding:18px}}
 /* aman */
 .aman{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:0 auto}
 .aman div{background:var(--cr);border:2px solid var(--red);border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
@@ -154,9 +160,32 @@ footer{text-align:center;font-size:14px;padding:22px 16px 30px;opacity:.85}
    <div class="card"><div class="pic"><img src="img/cover-gift.jpg" alt="Cover Kado yang Nempel"></div><h3>🎁 Ide gift personal</h3><p>Referensi hadiah yang relevan tanpa terkesan asal mahal.</p></div>
    <div class="card"><div class="pic icons"><img src="img/cupid-surat.png" alt=""><img src="img/cupid-mawar.png" alt=""></div><h3>🎮 Games &amp; kuis</h3><p>Interaktif, bantu cairkan suasana dan kenal lebih dalam.</p></div>
   </div>
-  <div class="bonus">
-   <img src="img/checklist.jpg" alt="Halaman bonus Checklist PDKT Profesional">
-   <div><span class="tag">Bonus</span><h3 class="hand">Checklist PDKT profesional</h3><p>Cek progres tanpa bikin hubungan terasa seperti proyek kerja. 13 poin dari kenalan sampai ajak ketemu, plus cek diri sendiri.</p></div>
+  <div class="ck" id="checklist">
+   <div class="ck-h"><span class="tag">Coba gratis</span><h3 class="hand">Checklist PDKT profesional</h3><p>Cek progres tanpa bikin hubungan kerasa kayak proyek kerja. Centang yang udah kamu lakuin.</p></div>
+   <div class="ck-g">
+    <div class="ck-b"><h4>Tahap 1: Kenalan</h4>
+     <label><input type="checkbox"><span>Aku tahu 2–3 hal yang dia suka, dari obrolan, bukan dari stalking.</span></label>
+     <label><input type="checkbox"><span>Chat pertamaku nyebut hal spesifik, bukan cuma "hai".</span></label>
+     <label><input type="checkbox"><span>Aku nanya balik, gak cuma cerita soal diri sendiri.</span></label>
+    </div>
+    <div class="ck-b"><h4>Tahap 2: Chat udah jalan</h4>
+     <label><input type="checkbox"><span>Dia juga pernah chat duluan dalam 2 minggu terakhir.</span></label>
+     <label><input type="checkbox"><span>Obrolan kami nyambung ke cerita sebelumnya.</span></label>
+     <label><input type="checkbox"><span>Aku gak ngitung berapa lama dia bales.</span></label>
+    </div>
+    <div class="ck-b"><h4>Tahap 3: Ajak ketemu</h4>
+     <label><input type="checkbox"><span>Aku ngajak dengan hari dan tempat yang jelas (kasih 2 pilihan).</span></label>
+     <label><input type="checkbox"><span>Kalau dia gak bisa, dia ngajak ganti hari.</span></label>
+     <label><input type="checkbox"><span>Aku udah mutusin soal bayar sebelum berangkat.</span></label>
+     <label><input type="checkbox"><span>Abis ketemu, aku kirim chat yang nyebut momen spesifik.</span></label>
+    </div>
+    <div class="ck-b"><h4>Cek diri sendiri</h4>
+     <label><input type="checkbox"><span>Aku masih punya waktu buat hidupku sendiri.</span></label>
+     <label><input type="checkbox"><span>Aku gak pasang target tanggal jadian.</span></label>
+     <label><input type="checkbox"><span>Kalau udah 3 minggu cuma aku yang mulai, aku siap mundur.</span></label>
+    </div>
+   </div>
+   <p class="ck-n"><b id="ckc">0</b> dari 13 udah kamu centang. <span id="ckm">Mulai dari tahap 1 dulu.</span></p>
   </div>
  </div>
 </section>
@@ -208,5 +237,11 @@ footer{text-align:center;font-size:14px;padding:22px 16px 30px;opacity:.85}
 </div>
 
 <footer>Kata Hati · Toolkit PDKT</footer>
+<script>
+(function(){var b=document.querySelectorAll('#checklist input'),c=document.getElementById('ckc'),m=document.getElementById('ckm');
+function u(){var n=0;b.forEach(function(x){if(x.checked)n++});c.textContent=n;
+m.textContent=n==0?'Mulai dari tahap 1 dulu.':n<7?'Pelan-pelan, jalanin satu-satu.':n<13?'Udah jalan bagus, lanjutin.':'Mantap, semua udah kamu jalanin.'}
+b.forEach(function(x){x.addEventListener('change',u)})})();
+</script>
 </body>
 </html>
