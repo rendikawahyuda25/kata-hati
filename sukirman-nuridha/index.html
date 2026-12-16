@@ -429,6 +429,12 @@ function fadeIn(){au.volume=0;let v=0;const t=setInterval(()=>{v=Math.min(1,v+.0
 function startMusic(){ctx=true;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{$('mus').classList.remove('play');});fadeIn();$('mus').classList.add('show','play');}
 $('mus').addEventListener('click',e=>{const btn=e.currentTarget;if(au.paused){au.play().catch(()=>{});btn.classList.add('play');}else{au.pause();btn.classList.remove('play');}});
 
+
+let autoPaused=false;
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;
+if(document.hidden){if(!au.paused){au.pause();autoPaused=true;$('mus').classList.remove('play');}}
+else if(autoPaused){autoPaused=false;au.play().then(()=>$('mus').classList.add('play')).catch(()=>{});}});
+window.addEventListener('pagehide',()=>{if(!au.paused){au.pause();autoPaused=true;}});
 function petals(n,spread){if(reduce)return;const cols=['#e3b4b1','#c4737a','#9e3d4a','#f1d5d2'];
 for(let i=0;i<n;i++){const p=document.createElement('span');p.className='pet';p.style.left=(Math.random()*100)+'vw';p.style.background=cols[i%4];document.body.appendChild(p);
 const dur=5000+Math.random()*5000,sx=(Math.random()-.5)*160,r=Math.random()*720-360;
