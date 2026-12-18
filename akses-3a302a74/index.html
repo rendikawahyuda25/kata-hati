@@ -72,8 +72,6 @@ section{display:none}section.on{display:block}
  <a href="#/checklist" data-p="checklist">Checklist PDKT</a>
  <a href="#/games" data-p="games">Games</a>
  <a href="#/kuis" data-p="kuis">Kuis</a>
- <small>Lainnya</small>
- <a href="toolkit-pdkt.pdf" download>Unduh PDF lengkap</a>
 </nav>
 <main>
 <section id="beranda">
@@ -109,7 +107,7 @@ section{display:none}section.on{display:block}
 </main>
 <script>
 document.querySelectorAll('section[data-book]').forEach(function(s){
- var h='<div class="bar"><h1 class="hand">'+s.dataset.t+'</h1><a class="btn" href="toolkit-pdkt.pdf" download>Unduh PDF</a></div><div class="pages">';
+ var h='<div class="bar"><h1 class="hand">'+s.dataset.t+'</h1></div><div class="pages">';
  for(var i=1;i<=+s.dataset.n;i++)h+='<img loading="lazy" src="hal/'+s.dataset.book+'-'+i+'.jpg" alt="Halaman '+i+'">';
  s.innerHTML=h+'</div>';
 });
